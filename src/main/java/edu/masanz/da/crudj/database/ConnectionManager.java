@@ -12,7 +12,7 @@ public class ConnectionManager {
         boolean exito = false;
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            conexion = DriverManager.getConnection( "jdbc:mysql://localhost:3306/crud_db" + bd, usuario, contrasena ) ;
+            conexion = DriverManager.getConnection( "jdbc:mysql://localhost/" + bd, usuario, contrasena ) ;
             conexion.setAutoCommit(true);
             exito = true;
         } catch (SQLException | ClassNotFoundException e) {

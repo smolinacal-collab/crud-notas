@@ -9,13 +9,12 @@
 <h1>Listado de notas</h1>
 <div>
     <a class="btn" href="/">Volver al inicio</a>
-    <a class="btn" href="/crea-nota">Añadir nota</a>
+    <a class="btn" href="crea-nota">Añadir nota</a>
 </div>
 <br/><br/>
 <div>
     <table id="notas">
-        <thead>
-        <tr>
+        <tbody><tr>
             <th>ID</th>
             <th>Título</th>
             <th>Contenido</th>
@@ -24,14 +23,11 @@
             <th>Actualizar</th>
             <th>Eliminar</th>
         </tr>
-       <thead>
-       <tbody>
 
-          <#list notas as nota>
+        <#list notas as nota>
 
         <tr>
-
-            <td><a href="/nota/${nota.id}">${nota.id}</a></td>
+            <td><a href="nota/${nota.id}">${nota.id}</a></td>
             <td>${nota.titulo}</td>
             <td>${nota.contenido}</td>
             <td>${nota.creado}</td>
@@ -39,18 +35,20 @@
             <td><a href="${'edita-nota/' + nota.id}">Editar</a></td>
             <td><a href="${'elimina-nota/' + nota.id}">Borrar</a></td>
         </tr>
+
         </#list>
-       </tbody>
+
+        </tbody>
     </table>
 </div>
 <br/><br/>
 <div>
     <nobr>
-        <#if paginaAnterior??>
-           <a class="btn" href="/lista-notas?pagina=${paginaAnterior}">Anterior</a>&nbsp;&nbsp;&nbsp;
+        <#if tieneAnterior>
+            <a class="btn" href="lista-notas?pagina=${paginaAnterior}">Anterior</a>&nbsp;&nbsp;&nbsp;
         </#if>
-        <#if paginaSiguiente??>
-           <a class="btn" href="/lista-notas?pagina=${paginaSiguiente}">Siguiente</a>
+        <#if tieneSiguiente>
+            <a class="btn" href="lista-notas?pagina=${paginaSiguiente}">Siguiente</a>
         </#if>
     </nobr>
 </div>
